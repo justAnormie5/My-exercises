@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MY-EXERCISES</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #d0e7ff, #f7faff);
+    color: #08406b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 1.5rem 1rem 0.3rem;
+    font-weight: 700;
+    font-size: 2.8rem;
+    color: #0a3a6e;
+  }
+  header small {
+    display: block;
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: #3169a6;
+    margin-top: 0.15rem;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  /* Common container */
+  .container {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.12);
+    padding: 2rem 3rem 3rem;
+    max-width: 480px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: opacity 0.3s ease;
+  }
+  .hidden {
+    display: none !important;
+  }
+
+  /* Login Section */
+  #loginSection label, #loginSection legend {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  #loginSection select, #loginSection input[type="text"], #loginSection input[type="password"], #loginSection input[type="radio"] {
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    border: 1.8px solid #9db9d7;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease;
+  }
+  #loginSection input[type="radio"] {
+    width: auto;
+    margin-right: 0.5rem;
+  }
+  #loginSection input[type="radio"] + label {
+    margin-right: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  #loginSection select:focus, #loginSection input[type="text"]:focus, #loginSection input[type="password"]:focus {
+    border-color: #3169a6;
+    outline: none;
+  }
+
+  #loginSection button {
+    width: 100%;
+    padding: 0.65rem 0;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border: none;
+    border-radius: 8px;
+    background: #3169a6;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+  #loginSection button:hover {
+    background: #254f75;
+  }
+
+  /* Student form */
+  #studentForm fieldset {
+    border: none;
+    margin-bottom: 1rem;
+  }
+
+  /* Teacher form */
+  #teacherForm label {
+    font-weight: 600;
+  }
+  #teacherCodeDesc {
+    color: #cc3e3e;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: none;
+  }
+
+  /* Dashboards */
+  #studentDashboard, #teacherDashboard, #contentListPage {
+    max-width: 640px;
+    width: 100%;
+  }
+  #studentDashboard button, #teacherDashboard button {
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.7rem 0;
+    font-weight: 700;
+    font-size: 1.3rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #3169a6;
+    color: white;
+    transition: background-color 0.3s ease;
+  }
+  #studentDashboard button:hover, #teacherDashboard button:hover {
+    background: #254f75;
+  }
+  #studentDashboard .logout-btn, #teacherDashboard .logout-btn {
+    margin-top: 2rem;
+    background: #cc3e3e;
+  }
+  #studentDashboard .logout-btn:hover, #teacherDashboard .logout-btn:hover {
+    background: #992727;
+  }
+
+  /* Content list page */
+  #contentListPage {
+    background: white;
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.12);
+  }
+  #contentListPage h2 {
+    text-align: center;
+    margin-bottom: 1.6rem;
+    font-weight: 700;
+    color: #0a3a6e;
+  }
+  #contentItems {
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .content-item {
+    border-bottom: 1.2px solid #c8d9f2;
+    padding: 0.9rem 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .content-item.visible {
+    opacity: 1;
+  }
+  .content-item strong {
+    display: block;
+    font-size: 1.05rem;
+    color: #254f75;
+  }
+  .content-item p {
+    margin: 0.3rem 0 0.8rem;
+    font-size: 1rem;
+  }
+  .content-item small {
+    font-size: 0.75rem;
+    color: #3169a6;
+  }
+  .content-item img {
+    max-width: 100%;
+    margin: 0.7rem 0;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    transition: transform 0.3s ease;
+  }
+  .content-item img:hover {
+    transform: scale(1.05);
+  }
+  .content-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #3169a6;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #backToDashboardBtn {
+    margin-top: 1.6rem;
+    background: #3169a6;
+    color: white;
+    border-radius: 8px;
+    padding: 0.65rem 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #backToDashboardBtn:hover {
+    background: #254f75;
+  }
+
+  /* Upload form */
+  #uploadForm label {
+    font-weight: 600;
+    margin-top: 0.6rem;
+    display: block;
+  }
+  #uploadForm select, #uploadForm textarea, #uploadForm input[type="file"] {
+    margin-top: 0.3rem;
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    border: 1.8px solid #9db9d7;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: border-color 0.25s ease;
+  }
+  #uploadForm select:focus, #uploadForm textarea:focus, #uploadForm input[type="file"]:focus {
+    border-color: #3169a6;
+    outline: none;
+  }
+  #uploadForm textarea {
+    min-height: 100px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  #publishBtn {
+    margin-top: 1.2rem;
+    background: #3169a6;
+    color: white;
+    border: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.7rem 0;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+  #publishBtn:hover {
+    background: #254f75;
+  }
+
+  /* Subject select */
+  #subjectSelect {
+    font-weight: 600;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  MY-EXERCISES
+  <small>ecole nour elkhalil edition</small>
+</header>
+
+<main>
+
+  <section id="loginSection" class="container">
+    <label for="roleSelect">Choose Role</label>
+    <select id="roleSelect" aria-label="Select your role">
+      <option value="" disabled selected>Select role...</option>
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+    </select>
+
+    <!-- Student Login Form -->
+    <form id="studentForm" class="hidden" aria-label="Student login form">
+      <fieldset>
+        <legend>School Type</legend>
+        <input type="radio" id="primaryRadio" name="schoolType" value="primary" />
+        <label for="primaryRadio">Primary School</label>
+
+        <input type="radio" id="collegeRadio" name="schoolType" value="college" />
+        <label for="collegeRadio">College</label>
+      </fieldset>
+
+      <label for="gradeSelect">Grade</label>
+      <select id="gradeSelect" aria-label="Select your grade" disabled>
+        <option value="" disabled selected>Select grade...</option>
+      </select>
+
+      <label for="classSelect">Class</label>
+      <select id="classSelect" aria-label="Select your class">
+        <option value="" disabled selected>Select class...</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+      </select>
+
+      <button type="button" id="studentLoginBtn" aria-label="Login as Student">Login as Student</button>
+    </form>
+
+    <!-- Teacher Login Form -->
+    <form id="teacherForm" class="hidden" aria-label="Teacher login form">
+      <label for="teacherCode">Access Code</label>
+      <input
+        type="password"
+        id="teacherCode"
+        aria-describedby="teacherCodeDesc"
+        autocomplete="off"
+        placeholder="Enter access code"
+      />
+      <div id="teacherCodeDesc" role="alert"></div>
+      <button type="button" id="teacherLoginBtn" aria-label="Login as Teacher">Login as Teacher</button>
+    </form>
+  </section>
+
+  <!-- Student Dashboard -->
+  <section id="studentDashboard" class="container hidden" aria-label="Student dashboard">
+    <button id="lessonsBtn" aria-label="View lessons">Lessons</button>
+    <button id="exercisesBtn" aria-label="View exercises">Exercises</button>
+    <button id="supplementsBtn" aria-label="View supplementary elements">Supplementary Elements</button>
+    <button class="logout-btn" id="studentLogoutBtn" aria-label="Logout">Logout</button>
+  </section>
+
+  <!-- Content List Page -->
+  <section id="contentListPage" class="container hidden" aria-label="Content list page">
+    <h2 id="contentTitle"></h2>
+    <div id="contentItems" tabindex="0"></div>
+    <button id="backToDashboardBtn" aria-label="Back to dashboard">Back to Dashboard</button>
+  </section>
+
+  <!-- Teacher Dashboard -->
+  <section id="teacherDashboard" class="container hidden" aria-label="Teacher dashboard">
+    <form id="uploadForm" aria-label="Content publishing form">
+      <label for="contentType">Content Type</label>
+      <select id="contentType" aria-label="Select content type">
+        <option value="" disabled selected>Select content type...</option>
+        <option value="lesson">Lesson</option>
+        <option value="exercise">Exercise</option>
+        <option value="supplementary">Supplementary Element</option>
+      </select>
+
+      <fieldset>
+        <legend>School Type</legend>
+        <input type="radio" id="teacherPrimaryRadio" name="teacherSchoolType" value="primary" />
+        <label for="teacherPrimaryRadio">Primary School</label>
+
+        <input type="radio" id="teacherCollegeRadio" name="teacherSchoolType" value="college" />
+        <label for="teacherCollegeRadio">College</label>
+      </fieldset>
+
+      <label for="teacherGradeSelect">Grade</label>
+      <select id="teacherGradeSelect" aria-label="Select grade" disabled>
+        <option value="" disabled selected>Select grade...</option>
+      </select>
+
+      <label for="teacherClassSelect">Class</label>
+      <select id="teacherClassSelect" aria-label="Select class">
+        <option value="" disabled selected>Select class...</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+      </select>
+
+      <label for="subjectSelect">Subject</label>
+      <select id="subjectSelect" aria-label="Select subject">
+        <option value="" disabled selected>Select subject...</option>
+        <option value="Islamic Education">Islamic Education</option>
+        <option value="French">French</option>
+        <option value="English">English</option>
+        <option value="Arabic">Arabic</option>
+        <option value="Math">Math</option>
+        <option value="Science">Science</option>
+        <option value="Geo-History">Geo-History</option>
+        <option value="Physics">Physics</option>
+      </select>
+
+      <label for="contentText">Content Text (optional)</label>
+      <textarea id="contentText" rows="5" aria-label="Content text"></textarea>
+
+      <label for="contentFile">Upload File (optional)</label>
+      <input type="file" id="contentFile" aria-label="Upload content file" />
+
+      <button type="button" id="publishBtn" aria-label="Publish Content">Publish</button>
+    </form>
+    <button class="logout-btn" id="teacherLogoutBtn" aria-label="Logout">Logout</button>
+  </section>
+
+</main>
+
+<script>
+  // Constants
+  const primaryGrades = ['1', '2', '3', '4', '5', '6'];
+  const collegeGrades = ['1', '2', '3'];
+  const teacherAccessCode = 'nourGSE2025';
+
+  // Elements
+  const roleSelect = document.getElementById('roleSelect');
+  const studentForm = document.getElementById('studentForm');
+  const teacherForm = document.getElementById('teacherForm');
+  const loginSection = document.getElementById('loginSection');
+
+  const primaryRadio = document.getElementById('primaryRadio');
+  const collegeRadio = document.getElementById('collegeRadio');
+  const gradeSelect = document.getElementById('gradeSelect');
+  const classSelect = document.getElementById('classSelect');
+  const studentLoginBtn = document.getElementById('studentLoginBtn');
+
+  const teacherCodeInput = document.getElementById('teacherCode');
+  const teacherLoginBtn = document.getElementById('teacherLoginBtn');
+  const teacherCodeDesc = document.getElementById('teacherCodeDesc');
+
+  const studentDashboard = document.getElementById('studentDashboard');
+  const lessonsBtn = document.getElementById('lessonsBtn');
+  const exercisesBtn = document.getElementById('exercisesBtn');
+  const supplementsBtn = document.getElementById('supplementsBtn');
+  const studentLogoutBtn = document.getElementById('studentLogoutBtn');
+
+  const contentListPage = document.getElementById('contentListPage');
+  const contentTitle = document.getElementById('contentTitle');
+  const contentItems = document.getElementById('contentItems');
+  const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+
+  const teacherDashboard = document.getElementById('teacherDashboard');
+  const uploadForm = document.getElementById('uploadForm');
+  const contentTypeSelect = document.getElementById('contentType');
+  const teacherSchoolRadios = document.querySelectorAll('input[name="teacherSchoolType"]');
+  const teacherGradeSelect = document.getElementById('teacherGradeSelect');
+  const teacherClassSelect = document.getElementById('teacherClassSelect');
+  const subjectSelect = document.getElementById('subjectSelect');
+  const contentText = document.getElementById('contentText');
+  const contentFile = document.getElementById('contentFile');
+  const publishBtn = document.getElementById('publishBtn');
+  const teacherLogoutBtn = document.getElementById('teacherLogoutBtn');
+
+  // Persistent login keys
+  const LOGIN_STORAGE_KEY = 'myExercisesLogin';
+  const CONTENT_STORAGE_KEY = 'myExercisesContent';
+
+  // Current logged user data in memory
+  let currentUser = null;
+  // Content store (load from localStorage)
+  let contentStore = [];
+
+  // Helper: fade animations for container changes
+  function showSection(section) {
+    [loginSection, studentDashboard, teacherDashboard, contentListPage].forEach(s => {
+      if (s === section) {
+        s.classList.remove('hidden');
+        s.style.opacity = 0;
+        setTimeout(() => (s.style.opacity = 1), 10);
+      } else {
+        s.style.opacity = 0;
+        setTimeout(() => s.classList.add('hidden'), 300);
+      }
+    });
+  }
+
+  // Helper: populate grade select based on school type (for student or teacher)
+  function populateGrades(selectElem, schoolType) {
+    selectElem.innerHTML = '';
+    const grades = schoolType === 'primary' ? primaryGrades : collegeGrades;
+    grades.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g;
+      selectElem.appendChild(opt);
+    });
+    selectElem.disabled = false;
+    selectElem.selectedIndex = 0;
+  }
+
+  // Login form logic
+  roleSelect.addEventListener('change', () => {
+    if (roleSelect.value === 'student') {
+      studentForm.classList.remove('hidden');
+      teacherForm.classList.add('hidden');
+      // Reset forms
+      studentForm.reset();
+      gradeSelect.innerHTML = '<option value="" disabled selected>Select grade...</option>';
+      gradeSelect.disabled = true;
+    } else if (roleSelect.value === 'teacher') {
+      teacherForm.classList.remove('hidden');
+      studentForm.classList.add('hidden');
+      teacherForm.reset();
+      teacherCodeDesc.textContent = '';
+    } else {
+      studentForm.classList.add('hidden');
+      teacherForm.classList.add('hidden');
+    }
+  });
+
+  // Student school type change listeners
+  primaryRadio.addEventListener('change', () => populateGrades(gradeSelect, 'primary'));
+  collegeRadio.addEventListener('change', () => populateGrades(gradeSelect, 'college'));
+
+  // Teacher school type change listeners
+  teacherSchoolRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        populateGrades(teacherGradeSelect, radio.value);
+      }
+    });
+  });
+
+  // Student Login
+  studentLoginBtn.addEventListener('click', () => {
+    const selectedSchoolType = document.querySelector('input[name="schoolType"]:checked');
+    const selectedGrade = gradeSelect.value;
+    const selectedClass = classSelect.value;
+    if (!selectedSchoolType) return alert('Please select your school type.');
+    if (!selectedGrade) return alert('Please select your grade.');
+    if (!selectedClass) return alert('Please select your class.');
+
+    currentUser = {
+      role: 'student',
+      schoolType: selectedSchoolType.value,
+      grade: selectedGrade,
+      classGroup: selectedClass,
+      username: `student_${Date.now()}`
+    };
+    localStorage.setItem(LOGIN_STORAGE_KEY, JSON.stringify(currentUser));
+    loginSection.classList.add('hidden');
+    showSection(studentDashboard);
+  });
+
+  // Teacher Login
+  teacherLoginBtn.addEventListener('click', () => {
+    const code = teacherCodeInput.value.trim();
+    if (code !== teacherAccessCode) {
+      teacherCodeDesc.textContent = 'Access code is incorrect.';
+      return;
+    }
+    currentUser = {
+      role: 'teacher',
+      username: `teacher_${Date.now()}`
+    };
+    localStorage.setItem(LOGIN_STORAGE_KEY, JSON.stringify(currentUser));
+    loginSection.classList.add('hidden');
+    teacherDashboard.classList.remove('hidden');
+    teacherCodeDesc.textContent = '';
+    teacherCodeInput.value = '';
+    showSection(teacherDashboard);
+  });
+
+  // Logout handlers
+  studentLogoutBtn.addEventListener('click', () => {
+    localStorage.removeItem(LOGIN_STORAGE_KEY);
+    currentUser = null;
+    showSection(loginSection);
+  });
+  teacherLogoutBtn.addEventListener('click', () => {
+    localStorage.removeItem(LOGIN_STORAGE_KEY);
+    currentUser = null;
+    showSection(loginSection);
+  });
+
+  // Content Storage Management
+  function loadContentStore() {
+    const data = localStorage.getItem(CONTENT_STORAGE_KEY);
+    contentStore = data ? JSON.parse(data) : [];
+  }
+  function saveContentStore() {
+    localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(contentStore));
+  }
+
+  // Publish Content (Teacher)
+  publishBtn.addEventListener('click', () => {
+    const type = contentTypeSelect.value;
+    if (!type) return alert('Please select content type.');
+    const schoolTypeRadio = [...teacherSchoolRadios].find(r => r.checked);
+    if (!schoolTypeRadio) return alert('Please select school type.');
+    const grade = teacherGradeSelect.value;
+    if (!grade) return alert('Please select grade.');
+    const classGroup = teacherClassSelect.value;
+    if (!classGroup) return alert('Please select class.');
+    const subject = subjectSelect.value;
+    if (!subject) return alert('Please select subject.');
+
+    const text = contentText.value.trim();
+    let fileData = null;
+    let fileName = null;
+    const fileInput = contentFile.files[0];
+
+    if (fileInput) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        fileData = e.target.result;
+        fileName = fileInput.name;
+        saveContent(type, schoolTypeRadio.value, grade, classGroup, subject, text, fileData, fileName);
+      };
+      reader.readAsDataURL(fileInput);
+    } else {
+      saveContent(type, schoolTypeRadio.value, grade, classGroup, subject, text, null, null);
+    }
+  });
+
+  function saveContent(type, schoolType, grade, classGroup, subject, text, fileData, fileName) {
+    const now = new Date().toISOString();
+    const id = Date.now() + Math.random().toString(16).slice(2);
+    contentStore.unshift({
+      id,
+      type,
+      schoolType,
+      grade,
+      classGroup,
+      subject,
+      text,
+      fileData,
+      fileName,
+      createdAt: now,
+    });
+    saveContentStore();
+    alert('Content published successfully.');
+    uploadForm.reset();
+    teacherGradeSelect.disabled = true;
+  }
+
+  // Show content for student based on selection
+  function showContent(type) {
+    if (!currentUser || currentUser.role !== 'student') return;
+    contentTitle.textContent = {
+      lesson: translations[currentLang].lessons,
+      exercise: translations[currentLang].exercises,
+      supplementary: translations[currentLang].supplements,
+    }[type] || '';
+    contentItems.innerHTML = '';
+
+    const filtered = contentStore.filter(item =>
+      item.type === type &&
+      item.schoolType === currentUser.schoolType &&
+      item.grade === currentUser.grade &&
+      item.classGroup === currentUser.classGroup
+    );
+
+    if (filtered.length === 0) {
+      const emptyMsg = document.createElement('p');
+      emptyMsg.textContent = translations[currentLang].noContent;
+      emptyMsg.style.textAlign = 'center';
+      contentItems.appendChild(emptyMsg);
+    } else {
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'content-item visible';
+        const date = new Date(item.createdAt).toLocaleString(currentLang);
+        div.innerHTML = `
+          <strong>${item.subject}</strong>
+          <small>${date}</small>
+          <p>${item.text ? item.text : ''}</p>
+          ${item.fileData ? `<a href="${item.fileData}" download="${item.fileName}" class="content-link">${item.fileName}</a>` : ''}
+        `;
+        contentItems.appendChild(div);
+      });
+    }
+    showSection(contentListPage);
+  }
+
+  // Back to student dashboard from content list
+  backToDashboardBtn.addEventListener('click', () => {
+    showSection(studentDashboard);
+  });
+
+  // Student buttons to show content
+  lessonsBtn.addEventListener('click', () => showContent('lesson'));
+  exercisesBtn.addEventListener('click', () => showContent('exercise'));
+  supplementsBtn.addEventListener('click', () => showContent('supplementary'));
+
+  // Language / Translation Setup
+  const translations = {
+    en: {
+      lessons: 'Lessons',
+      exercises: 'Exercises',
+      supplements: 'Supplementary Elements',
+      noContent: 'No content available.',
+      selectRole: 'Select role...',
+      student: 'Student',
+      teacher: 'Teacher',
+      schoolType: 'School Type',
+      primary: 'Primary School',
+      college: 'College',
+      grade: 'Grade',
+      classGroup: 'Class',
+      selectGrade: 'Select grade...',
+      selectClass: 'Select class...',
+      accessCode: 'Access Code',
+      enterAccessCode: 'Enter access code',
+      loginAsStudent: 'Login as Student',
+      loginAsTeacher: 'Login as Teacher',
+      logout: 'Logout',
+      selectContentType: 'Select content type...',
+      lesson: 'Lesson',
+      exercise: 'Exercise',
+      supplementary: 'Supplementary Element',
+      selectSubject: 'Select subject...',
+      publish: 'Publish',
+      backToDashboard: 'Back to Dashboard',
+      noSchoolTypeSelected: 'Please select your school type.',
+      noGradeSelected: 'Please select your grade.',
+      noClassSelected: 'Please select your class.',
+      codeIncorrect: 'Access code is incorrect.',
+      pleaseSelectContentType: 'Please select content type.',
+      pleaseSelectTeacherSchoolType: 'Please select school type.',
+      pleaseSelectTeacherGrade: 'Please select grade.',
+      pleaseSelectTeacherClass: 'Please select class.',
+      pleaseSelectSubject: 'Please select subject.'
+    },
+    fr: {
+      lessons: 'Leçons',
+      exercises: 'Exercices',
+      supplements: 'Éléments supplémentaires',
+      noContent: 'Aucun contenu disponible.',
+      selectRole: 'Sélectionnez un rôle...',
+      student: 'Étudiant',
+      teacher: 'Enseignant',
+      schoolType: 'Type d\'école',
+      primary: 'École primaire',
+      college: 'Collège',
+      grade: 'Niveau',
+      classGroup: 'Classe',
+      selectGrade: 'Sélectionnez un niveau...',
+      selectClass: 'Sélectionnez une classe...',
+      accessCode: 'Code d\'accès',
+      enterAccessCode: 'Entrez le code d\'accès',
+      loginAsStudent: 'Connexion étudiant',
+      loginAsTeacher: 'Connexion enseignant',
+      logout: 'Déconnexion',
+      selectContentType: 'Sélectionnez un type de contenu...',
+      lesson: 'Leçon',
+      exercise: 'Exercice',
+      supplementary: 'Élément supplémentaire',
+      selectSubject: 'Sélectionnez un sujet...',
+      publish: 'Publier',
+      backToDashboard: 'Retour au tableau de bord',
+      noSchoolTypeSelected: 'Veuillez sélectionner votre type d\'école.',
+      noGradeSelected: 'Veuillez sélectionner votre niveau.',
+      noClassSelected: 'Veuillez sélectionner votre classe.',
+      codeIncorrect: 'Code d\'accès incorrect.',
+      pleaseSelectContentType: 'Veuillez sélectionner un type de contenu.',
+      pleaseSelectTeacherSchoolType: 'Veuillez sélectionner un type d\'école.',
+      pleaseSelectTeacherGrade: 'Veuillez sélectionner un niveau.',
+      pleaseSelectTeacherClass: 'Veuillez sélectionner une classe.',
+      pleaseSelectSubject: 'Veuillez sélectionner un sujet.'
+    },
+    ar: {
+      lessons: 'الدروس',
+      exercises: 'التمارين',
+      supplements: 'عناصر إضافية',
+      noContent: 'لا يوجد محتوى متاح.',
+      selectRole: 'اختر الدور...',
+      student: 'طالب',
+      teacher: 'معلم',
+      schoolType: 'نوع المدرسة',
+      primary: 'المدرسة الابتدائية',
+      college: 'المرحلة الإعدادية',
+      grade: 'الصف',
+      classGroup: 'الشعبة',
+      selectGrade: 'اختر الصف...',
+      selectClass: 'اختر الشعبة...',
+      accessCode: 'كود الدخول',
+      enterAccessCode: 'أدخل كود الدخول',
+      loginAsStudent: 'تسجيل دخول الطالب',
+      loginAsTeacher: 'تسجيل دخول المعلم',
+      logout: 'تسجيل خروج',
+      selectContentType: 'اختر نوع المحتوى...',
+      lesson: 'درس',
+      exercise: 'تمرين',
+      supplementary: 'عنصر إضافي',
+      selectSubject: 'اختر المادة...',
+      publish: 'نشر',
+      backToDashboard: 'العودة للوحة التحكم',
+      noSchoolTypeSelected: 'يرجى اختيار نوع المدرسة.',
+      noGradeSelected: 'يرجى اختيار الصف.',
+      noClassSelected: 'يرجى اختيار الشعبة.',
+      codeIncorrect: 'كود الدخول غير صحيح.',
+      pleaseSelectContentType: 'يرجى اختيار نوع المحتوى.',
+      pleaseSelectTeacherSchoolType: 'يرجى اختيار نوع المدرسة.',
+      pleaseSelectTeacherGrade: 'يرجى اختيار الصف.',
+      pleaseSelectTeacherClass: 'يرجى اختيار الشعبة.',
+      pleaseSelectSubject: 'يرجى اختيار المادة.'
+    }
+  };
+
+  // Detect browser language for translations (fallback to English)
+  const browserLang = navigator.language.slice(0, 2).toLowerCase();
+  const currentLang = translations[browserLang] ? browserLang : 'en';
+
+  // Update UI texts based on language
+  function translateUI() {
+    roleSelect.options[0].text = translations[currentLang].selectRole;
+    roleSelect.options[1].text = translations[currentLang].student;
+    roleSelect.options[2].text = translations[currentLang].teacher;
+
+    studentForm.querySelector('legend').textContent = translations[currentLang].schoolType;
+    document.querySelector('label[for="gradeSelect"]').textContent = translations[currentLang].grade;
+    document.querySelector('label[for="classSelect"]').textContent = translations[currentLang].classGroup;
+    document.querySelector('label[for="teacherCode"]').textContent = translations[currentLang].accessCode;
+
+    studentLoginBtn.textContent = translations[currentLang].loginAsStudent;
+    teacherLoginBtn.textContent = translations[currentLang].loginAsTeacher;
+    studentLogoutBtn.textContent = translations[currentLang].logout;
+    teacherLogoutBtn.textContent = translations[currentLang].logout;
+
+    lessonsBtn.textContent = translations[currentLang].lessons;
+    exercisesBtn.textContent = translations[currentLang].exercises;
+    supplementsBtn.textContent = translations[currentLang].supplements;
+    backToDashboardBtn.textContent = translations[currentLang].backToDashboard;
+
+    contentTypeSelect.options[0].text = translations[currentLang].selectContentType;
+    contentTypeSelect.options[1].text = translations[currentLang].lesson;
+    contentTypeSelect.options[2].text = translations[currentLang].exercise;
+    contentTypeSelect.options[3].text = translations[currentLang].supplementary;
+
+    document.querySelector('label[for="contentText"]').textContent = translations[currentLang].publish + ' ' + translations[currentLang].lesson;
+    document.querySelector('label[for="contentFile"]').textContent = translations[currentLang].publish + ' ' + translations[currentLang].lesson;
+
+    document.querySelector('label[for="subjectSelect"]').textContent = translations[currentLang].selectSubject;
+    publishBtn.textContent = translations[currentLang].publish;
+
+    // Update radio labels for school types (student and teacher)
+    document.querySelector('label[for="primaryRadio"]').textContent = translations[currentLang].primary;
+    document.querySelector('label[for="collegeRadio"]').textContent = translations[currentLang].college;
+    document.querySelector('label[for="teacherPrimaryRadio"]').textContent = translations[currentLang].primary;
+    document.querySelector('label[for="teacherCollegeRadio"]').textContent = translations[currentLang].college;
+  }
+
+  translateUI();
+
+  // Load saved login if any
+  function loadLogin() {
+    const saved = localStorage.getItem(LOGIN_STORAGE_KEY);
+    if (!saved) return false;
+    try {
+      currentUser = JSON.parse(saved);
+      if (currentUser.role === 'student') {
+        loginSection.classList.add('hidden');
+        showSection(studentDashboard);
+      } else if (currentUser.role === 'teacher') {
+        loginSection.classList.add('hidden');
+        showSection(teacherDashboard);
+      } else {
+        showSection(loginSection);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // On page load
+  loadContentStore();
+  if (!loadLogin()) showSection(loginSection);
+</script>
+
+</body>
+</html>
